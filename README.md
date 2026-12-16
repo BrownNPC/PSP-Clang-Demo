@@ -22,11 +22,11 @@ I have not tested this on a real PSP, but it probably, maybe, likely, hopefully 
 
 # Rundown:
 
-The Sony PSP uses the EABI calling convention. Which LLVM does not support. LLVM only supports the o32 calling convention.
+The Sony PSP uses the EABI calling convention which LLVM does not support. LLVM only supports the o32 calling convention.
 
-This works fine for upto 4 function arguments, but breaks if there are more.
+EABI and o32 are incompatible when the function needs to pass more than 4 arguments.
 
-The Zig toolchain using compile time macros to emit assembly in the code to get around this.
+The Zig toolchain uses compile time macros to emit assembly in the code to get around this.
 
 [Here](https://github.com/zPSP-Dev/Zig-PSP/blob/trunk/src/c/macro.zig#L75) and [Here](https://github.com/zPSP-Dev/Zig-PSP/blob/trunk/src/c/macro.zig#L111)
 
