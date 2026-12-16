@@ -19,3 +19,17 @@ Yes, it's vibecoded.
 I have not tested this on a real PSP, but it probably, maybe, likely, hopefully works.
 
 **sue me** :D
+
+# Rundown:
+
+The Sony PSP uses the EABI calling convention. Which LLVM does not support. LLVM only supports the o32 calling convention.
+
+This works fine for upto 4 function arguments, but breaks if there are more.
+
+The Zig toolchain using compile time macros to emit assembly in the code to get around this.
+
+[Here](https://github.com/zPSP-Dev/Zig-PSP/blob/trunk/src/c/macro.zig#L75) and [Here](https://github.com/zPSP-Dev/Zig-PSP/blob/trunk/src/c/macro.zig#L111)
+
+
+
+The demo here just puts the required assembly directly inside `psp_crt.S`
