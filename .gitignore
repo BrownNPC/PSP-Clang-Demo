@@ -1,0 +1,9 @@
+*
+!build.sh
+!gfx.c
+!linkfile.ld
+!main.c
+!msxfont.bin
+!psp_crt.S
+!README.md
+!.gitignore
